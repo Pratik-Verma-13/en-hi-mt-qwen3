@@ -8,24 +8,26 @@ SEED = 42
 ADAPTER = "pratik-kr-verma/fine-tuned-Qwen4B"
 
 
-Root = Path(__file__).parent            # /home/pratik/Desktop/NLP/en-hi-mt-qwen3
+ROOT = Path(__file__).parent            # /home/pratik/Desktop/NLP/en-hi-mt-qwen3
 
-DATA_DIR = Root / "data"
+DATA_DIR = ROOT / "data"
 TRAIN_CSV = DATA_DIR / "train.csv"
 TEST_CSV = DATA_DIR / "test.csv"
-VAL_CSV = DATA_DIR / "val.csv"
+VAL_CSV = DATA_DIR / "validation.csv"
 
-OUTPUT_ROOT = ""
 
 if Path("/content/drive/MyDrive").exists():
-    OUTPUT_ROOT = "/content/drive/MyDrive"
+    OUTPUT_ROOT = Path("/content/drive/MyDrive/en-hi-mt-qwen3")
 else:
-    OUTPUT_ROOT = DATA_DIR / "outputs"
+    OUTPUT_ROOT = ROOT / "outputs"
 
 PRED_DIR = OUTPUT_ROOT / "predictions"
 SCORE_DIR = OUTPUT_ROOT / "scores"
 FIG_DIR = OUTPUT_ROOT / "figures"
-LORA_DIR = OUTPUT_ROOT / "logs"
+LOG_DIR = OUTPUT_ROOT / "logs"
+
+for folder in [PRED_DIR, SCORE_DIR, FIG_DIR, LORA_DIR]:
+    folder.mkdir(parents=True, exist_ok=True)
 
 SYSTEM_PROMPT="You are a professional English-to-Hindi translator."
 
@@ -36,3 +38,11 @@ English: {en}"""
 
 DTYPE = "bfloat16"
 BATCH_SIZE = 16
+
+def build_messages(en):
+  user_text = USER_TEMPLATE.format(en=en)
+  messages=[
+      {"role": "system", "content":SYSTEM_PROMPT},
+      {"role": "user", "content": user_text}
+  ]
+  return messages
