@@ -5,7 +5,7 @@ MODEL = "Qwen/Qwen3-4B-Instruct-2507"
 DATASET = "cfilt/iitb-english-hindi"
 
 SEED = 42
-ADAPTER = "pratik-kr-verma/fine-tuned-Qwen4B"
+ADAPTER = "pratik-kr-verma/fine-tuned-Qwen4B-v2"
 
 
 ROOT = Path(__file__).parent            # /home/pratik/Desktop/NLP/en-hi-mt-qwen3
@@ -47,3 +47,5 @@ def build_messages(en):
       {"role": "user", "content": user_text}
   ]
   return messages
+
+MAX_NEW_TOKENS = 512
