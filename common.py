@@ -25,8 +25,9 @@ PRED_DIR = OUTPUT_ROOT / "predictions"
 SCORE_DIR = OUTPUT_ROOT / "scores"
 FIG_DIR = OUTPUT_ROOT / "figures"
 LOG_DIR = OUTPUT_ROOT / "logs"
+LORA_DIR = OUTPUT_ROOT / "lora"
 
-for folder in [PRED_DIR, SCORE_DIR, FIG_DIR, LOG_DIR]:
+for folder in [PRED_DIR, SCORE_DIR, FIG_DIR, LOG_DIR, LORA_DIR]:
     folder.mkdir(parents=True, exist_ok=True)
 
 SYSTEM_PROMPT="You are a professional English-to-Hindi translator."
