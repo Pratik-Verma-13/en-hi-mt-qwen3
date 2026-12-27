@@ -8,32 +8,38 @@ ROOT = Path(__file__).parent            # /home/pratik/Desktop/NLP/en-hi-mt-qwen
 
 SEED = 42
 
+DRIVE_DIR = Path("/content/drive/MyDrive/en-hi-mt-qwen3")
+
 if EXP == "iitb-5k":
     
     DATASET = "cfilt/iitb-english-hindi"
     ADAPTER = "pratik-kr-verma/fine-tuned-Qwen4B-v2"
     DATA_DIR = ROOT / "data" / "iitb"
 
-    if Path("/content/drive/MyDrive").exists():
-        OUTPUT_ROOT = Path("/content/drive/MyDrive/en-hi-mt-qwen3/iitb-5k")
+    if DRIVE_DIR.exists():
+        OUTPUT_ROOT = DRIVE_DIR / "iitb-5k"
     else:
         OUTPUT_ROOT = ROOT / "outputs" / "iitb-5k"
 
 elif EXP == "bpcc-5k":
 
-    DATASET = ""
+    DATASET = "ai4bharat/BPCC"
     ADAPTER = ""
     DATA_DIR = ROOT / "data" / "bpcc"
 
-    if Path("/content/drive/MyDrive").exists():
-        OUTPUT_ROOT = Path("/content/drive/MyDrive/en-hi-mt-qwen3/bpcc")
+    if DRIVE_DIR.exists():
+        OUTPUT_ROOT = DRIVE_DIR / "bpcc"
     else:
         OUTPUT_ROOT = ROOT / "outputs" / "bpcc"
 
 
 TRAIN_CSV = DATA_DIR / "train.csv"
-TEST_CSV = DATA_DIR / "test.csv"
-VAL_CSV = DATA_DIR / "validation.csv"
+TEST_IITB_CSV = ROOT / "data" / "test_iitb.csv"
+VAL_IITB_CSV = ROOT / "data" / "validation_iitb.csv"
+
+TEST_BPCC_CSV = ROOT / "data" / "test_bpcc.csv"
+VAL_BPCC_CSV = ROOT / "data" / "validation_bpcc.csv"
+
 
 PRED_DIR = OUTPUT_ROOT / "predictions"
 SCORE_DIR = OUTPUT_ROOT / "scores"
