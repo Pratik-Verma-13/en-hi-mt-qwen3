@@ -1,25 +1,39 @@
 from pathlib import Path
 
 
+EXP = "bpcc-5k"
 MODEL = "Qwen/Qwen3-4B-Instruct-2507"
-DATASET = "cfilt/iitb-english-hindi"
-
-SEED = 42
-ADAPTER = "pratik-kr-verma/fine-tuned-Qwen4B-v2"
-
 
 ROOT = Path(__file__).parent            # /home/pratik/Desktop/NLP/en-hi-mt-qwen3
 
-DATA_DIR = ROOT / "data"
+SEED = 42
+
+if EXP == "iitb-5k":
+    
+    DATASET = "cfilt/iitb-english-hindi"
+    ADAPTER = "pratik-kr-verma/fine-tuned-Qwen4B-v2"
+    DATA_DIR = ROOT / "data" / "iitb"
+
+    if Path("/content/drive/MyDrive").exists():
+        OUTPUT_ROOT = Path("/content/drive/MyDrive/en-hi-mt-qwen3/iitb-5k")
+    else:
+        OUTPUT_ROOT = ROOT / "outputs" / "iitb-5k"
+
+elif EXP == "bpcc-5k":
+
+    DATASET = ""
+    ADAPTER = ""
+    DATA_DIR = ROOT / "data" / "bpcc"
+
+    if Path("/content/drive/MyDrive").exists():
+        OUTPUT_ROOT = Path("/content/drive/MyDrive/en-hi-mt-qwen3/bpcc")
+    else:
+        OUTPUT_ROOT = ROOT / "outputs" / "bpcc"
+
+
 TRAIN_CSV = DATA_DIR / "train.csv"
 TEST_CSV = DATA_DIR / "test.csv"
 VAL_CSV = DATA_DIR / "validation.csv"
-
-
-if Path("/content/drive/MyDrive").exists():
-    OUTPUT_ROOT = Path("/content/drive/MyDrive/en-hi-mt-qwen3")
-else:
-    OUTPUT_ROOT = ROOT / "outputs"
 
 PRED_DIR = OUTPUT_ROOT / "predictions"
 SCORE_DIR = OUTPUT_ROOT / "scores"
